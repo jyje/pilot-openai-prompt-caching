@@ -1,6 +1,7 @@
 import unittest
 from unittest.mock import Mock
-import main
+
+from case01_ownership import main
 
 
 class CacheTest(unittest.TestCase):

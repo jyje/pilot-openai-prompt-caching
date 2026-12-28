@@ -1,0 +1,36 @@
+name: Python and Jupyter
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+          enable-cache: false
+      - run: uv sync --extra notebook
+      - run: uv run --no-sync ruff check .
+      - run: uv run --no-sync ruff format --check .
+      - run: uv run --no-sync pytest -q
+      - run: uv run --no-sync python main.py
+      - name: Execute offline notebook
+        run: |
+          mkdir -p artifacts
+          uv run --no-sync jupyter nbconvert --execute --to notebook --output-dir="$PWD/artifacts" notebooks/*.ipynb
+      - uses: actions/upload-artifact@v4
+        with:
+          name: notebook-result
+          path: src/artifacts/*.ipynb
+          if-no-files-found: error
+          retention-days: 7
