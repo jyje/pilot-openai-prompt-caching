@@ -18,7 +18,11 @@ def benchmark(client, model):
     for i in range(3):
         start = perf_counter()
         response = client.responses.create(
-            model=model, input=prompt(i), max_output_tokens=64, store=False
+            model=model,
+            input=prompt(i),
+            reasoning={"effort": "none"},
+            max_output_tokens=512,
+            store=False,
         )
         elapsed = perf_counter() - start
         usage = response.usage
@@ -37,7 +41,7 @@ if __name__ == "__main__":
         from openai import OpenAI
 
         print(
-            f"Cached input share: {benchmark(OpenAI(), os.getenv('OPENAI_MODEL', 'gpt-4.1-mini')):.1%}"
+            f"Cached input share: {benchmark(OpenAI(), os.getenv('OPENAI_MODEL', 'gpt-6-luna')):.1%}"
         )
     else:
         print(f"Shared prefix: {len(PREFIX)} characters. Preview of three suffixes:")

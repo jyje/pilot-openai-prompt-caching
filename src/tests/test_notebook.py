@@ -3,11 +3,13 @@
 from pathlib import Path
 
 import nbformat
+import pytest
 
 
-def test_offline_notebook(monkeypatch, capsys):
+@pytest.mark.parametrize("path", sorted(Path("notebooks").glob("*.ipynb")))
+def test_offline_notebook(monkeypatch, capsys, path):
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
-    (path,) = Path("notebooks").glob("*.ipynb")
+    monkeypatch.delenv("PILOT_MODE", raising=False)
     book = nbformat.read(path, as_version=4)
     nbformat.validate(book)
     namespace = {}

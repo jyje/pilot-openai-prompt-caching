@@ -34,3 +34,8 @@ jobs:
           path: src/artifacts/*.ipynb
           if-no-files-found: error
           retention-days: 7
+      - name: Verify manual preview path
+        env:
+          SAMPLE: '02'
+          PILOT_MODE: preview
+        run: .venv/bin/python record.py

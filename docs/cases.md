@@ -1,0 +1,4 @@
+- [01 서비스 담당 팀 조회](../src/notebooks/01-ownership.ipynb) · [Python](../src/case01_ownership/sample.py)
+- [02 모델 라우팅 표에서 리전 조회](../src/notebooks/02-routing.ipynb) · [Python](../src/case02_routing/sample.py)
+- [03 로그 보존 정책 조회](../src/notebooks/03-retention.ipynb) · [Python](../src/case03_retention/sample.py)
+- [04 GPU 할당량 표 수정 전후 비교](../src/notebooks/04-quota.ipynb) · [Python](../src/case04_quota/sample.py)

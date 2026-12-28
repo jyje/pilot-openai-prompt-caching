@@ -1,0 +1,72 @@
+name: Live notebooks
+on:
+  workflow_dispatch:
+    inputs:
+      sample:
+        type: choice
+        description: Sample number (see README)
+        options: ['01', '02', '03', '04']
+        required: true
+      mode:
+        type: choice
+        description: 'Select preview for free execution or an API operation'
+        options: [preview, live]
+        default: preview
+      publish:
+        description: 'Publish completed live output on a new public results branch'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  run:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    outputs:
+      ready: ${{ steps.execute.outputs.ready }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: '3.12'
+          enable-cache: false
+      - run: cd src && uv sync --extra notebook
+      - name: Execute one sample
+        id: execute
+        working-directory: src
+        env:
+          SAMPLE: ${{ inputs.sample }}
+          PILOT_MODE: ${{ inputs.mode }}
+          OPENAI_API_KEY: ${{ inputs.mode != 'preview' && secrets.OPENAI_API_KEY || '' }}
+        run: .venv/bin/python record.py
+      - uses: actions/upload-artifact@v4
+        if: steps.execute.outputs.saved == 'yes'
+        with:
+          name: result
+          path: src/artifacts/*.ipynb
+          if-no-files-found: error
+          retention-days: 14
+  publish:
+    needs: run
+    if: inputs.publish && needs.run.outputs.ready == 'yes'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: result
+          path: results
+      - name: Publish notebook only
+        run: |
+          branch="results/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- results/*.ipynb
+          git commit -m 'docs: record live API sample and usage'
+          git push origin "HEAD:refs/heads/$branch"
+          echo "https://github.com/$GITHUB_REPOSITORY/tree/$branch/results" >> "$GITHUB_STEP_SUMMARY"

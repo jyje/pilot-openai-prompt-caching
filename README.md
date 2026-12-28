@@ -8,35 +8,32 @@
 
 </div>
 
-Compare three requests with a shared service directory. A cache hit is not guaranteed.
+## Sample notebooks
 
-## Offline preview and tests
+- [01 서비스 담당 팀 조회](src/notebooks/01-ownership.ipynb) · [Python](src/case01_ownership/sample.py)
+- [02 모델 라우팅 표에서 리전 조회](src/notebooks/02-routing.ipynb) · [Python](src/case02_routing/sample.py)
+- [03 로그 보존 정책 조회](src/notebooks/03-retention.ipynb) · [Python](src/case03_retention/sample.py)
+- [04 GPU 할당량 표 수정 전후 비교](src/notebooks/04-quota.ipynb) · [Python](src/case04_quota/sample.py)
 
-```sh
+Every notebook uses the same [Python runner](src/report.py). Offline fixtures demonstrate the workflow. Only live calls measure model performance.
+
+```bash
 cd src
-python3.12 main.py
 uv sync --extra notebook
 uv run pytest -q
+uv run python report.py 2
+uv run --extra notebook jupyter lab notebooks
 ```
 
-## Live API run
+## [Live notebooks](https://github.com/jyje/pilot-openai-prompt-caching/actions/workflows/live.yml)
 
-Install uv and set OPENAI_API_KEY in your environment. Live requests incur charges. Override the default model with OPENAI_MODEL.
+Replace the Actions secret OPENAI_API_KEY. Run the workflow on main with a sample number. Preview is free. Use live for billable requests. Use public, synthetic inputs only. Artifacts expire after 14 days. Select publish to save completed live results to a separate results branch.
 
-```sh
-uv run main.py --live
+```bash
+# Billable CLI example from src/
+uv run python report.py 2 --mode live
 ```
 
-[Experiment notes (KO)](docs/00-research-plan.md) · [OpenAI Prompt Caching](https://developers.openai.com/api/docs/guides/prompt-caching)
+gpt-6-luna · short context, USD / 1M tokens · input 0.10 · cache read 0.01 · 30m write 0.125 · output 0.50 · Batch × 0.5
 
-<!-- case -->
-## Measure cache reuse in service ownership lookups
-
-[Run in Jupyter](src/notebooks/01-ownership.ipynb) · [Python](src/case01_ownership/main.py) · [CI](https://github.com/jyje/pilot-openai-prompt-caching/actions/workflows/ci.yml)
-
-```sh
-# From src/
-uv run --extra notebook jupyter lab notebooks/01-ownership.ipynb
-```
-
-Offline examples use fixtures. Set OPENAI_API_KEY before starting Jupyter and switch LIVE to True for billable requests. Keep credentials out of cells.
+[Pricing](https://developers.openai.com/api/docs/pricing) · 2026-12-29 · Estimated from reported usage. Actual charges may differ.
