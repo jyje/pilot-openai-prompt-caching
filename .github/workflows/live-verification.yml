@@ -1,0 +1,19 @@
+name: Full live verification
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/live-verification.yml]
+
+jobs:
+  live:
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    uses: jyje/pilot-openai-llm/.github/workflows/verify-pilot.yml@064e62e4e3d36fefe43d93e40a7a6967525ee343
+    with:
+      suite: prompt-caching
+      harness_ref: 064e62e4e3d36fefe43d93e40a7a6967525ee343
+    secrets:
+      openai_api_key: ${{ secrets.OPENAI_API_KEY }}

@@ -40,3 +40,9 @@ uv run python report.py 2 --mode live
 gpt-6-luna · short context, USD / 1M tokens · input 0.10 · cache read 0.01 · 30m write 0.125 · output 0.50 · Batch × 0.5
 
 [Pricing](https://developers.openai.com/api/docs/pricing) · 2026-12-29 · 토큰 사용량 기반 추정치이며 실제 청구액과 차이가 날 수 있습니다.
+
+## 전체 실제 API 검증
+
+[GitHub Actions](https://github.com/jyje/pilot-openai-prompt-caching/actions/workflows/live-verification.yml)에서 4개 사례를 실제 OpenAI API로 실행합니다. 실행 요약의 영구 보고서에서 전체 입력, 실제 응답, reasoning 요약 제공 여부, 판정 기준을 확인할 수 있습니다.
+
+이전 실행은 [01번 오프라인 미리보기](https://github.com/jyje/pilot-openai-prompt-caching/actions/runs/52410137500)을 다뤘습니다. 전체 워크플로에서는 모든 사례를 같은 기록 형식으로 다시 실행합니다. [검증 방법](https://github.com/jyje/pilot-openai-llm/tree/main/verification)
