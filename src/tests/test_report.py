@@ -32,3 +32,13 @@ def test_comparison():
     assert rows[0]["group"] != rows[-1]["group"]
     assert rows[0]["cache_write_tokens"] == 128
     assert rows[0]["seconds"] >= 0
+
+
+def test_quota_update_keeps_a_breakpoint_at_the_unchanged_prefix():
+    rows = list(report.prompts(4))
+    before = report.request_payload(4, *rows[0][:2], "cache-key")["input"][0]["content"]
+    after = report.request_payload(4, *rows[3][:2], "cache-key")["input"][0]["content"]
+    assert before[0] == after[0]
+    assert before[0]["prompt_cache_breakpoint"] == {"mode": "explicit"}
+    assert before[1]["text"] != after[1]["text"]
+    assert "prompt_cache_breakpoint" not in after[-1]

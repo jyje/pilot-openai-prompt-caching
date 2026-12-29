@@ -3,6 +3,7 @@ import json
 import os
 from importlib import import_module
 from time import perf_counter
+from uuid import uuid4
 
 CASES = ["case01_ownership", "case02_routing", "case03_retention", "case04_quota"]
 MODEL = "gpt-6-luna"
@@ -35,21 +36,43 @@ def preview(case):
     return [(g, len(p), p[:45], p[-60:]) for g, p, _ in prompts(case)]
 
 
+def request_payload(case, group, prompt, cache_key):
+    if group == "first":
+        question, catalog = prompt.split("\n", 1)
+    else:
+        catalog, question = prompt.rsplit("\n\n", 1)
+    prefix = catalog.splitlines(keepends=True)
+    segments = ["".join(prefix[:125]), "".join(prefix[125:])] if case == 4 else [catalog]
+    content = [
+        {"type": "input_text", "text": segment, "prompt_cache_breakpoint": {"mode": "explicit"}}
+        for segment in segments
+    ]
+    question_block = {"type": "input_text", "text": question}
+    if group == "first":
+        content.insert(0, question_block)
+    else:
+        content.append(question_block)
+    return {
+        "model": MODEL,
+        "input": [{"role": "user", "content": content}],
+        "reasoning": {"effort": "low", "summary": "auto"},
+        "prompt_cache_key": cache_key,
+        "prompt_cache_options": {"mode": "explicit"},
+        "max_output_tokens": 512,
+        "store": False,
+    }
+
+
 def execute(case, client, mode, batch_id):
     if mode not in ("offline", "live"):
         raise ValueError("Use live or offline")
     rows = []
+    cache_key = f"pilot-{uuid4().hex}"
     for group, prompt, expected in prompts(case):
         row = {"group": group, "expected": expected, "answer": expected}
         if client:
             start = perf_counter()
-            response = client.responses.create(
-                model=MODEL,
-                input=prompt,
-                reasoning={"effort": "none"},
-                max_output_tokens=512,
-                store=False,
-            )
+            response = client.responses.create(**request_payload(case, group, prompt, cache_key))
             u = response.usage
             row.update(
                 answer=response.output_text,

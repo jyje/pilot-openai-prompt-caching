@@ -11,9 +11,9 @@ jobs:
     if: github.ref == 'refs/heads/main'
     permissions:
       contents: write
-    uses: jyje/pilot-openai-llm/.github/workflows/verify-pilot.yml@064e62e4e3d36fefe43d93e40a7a6967525ee343
+    uses: jyje/pilot-openai-llm/.github/workflows/verify-pilot.yml@df7149e2062050b07c46ba2471f8fd2b1b76fbc3
     with:
       suite: prompt-caching
-      harness_ref: 064e62e4e3d36fefe43d93e40a7a6967525ee343
+      harness_ref: df7149e2062050b07c46ba2471f8fd2b1b76fbc3
     secrets:
       openai_api_key: ${{ secrets.OPENAI_API_KEY }}
