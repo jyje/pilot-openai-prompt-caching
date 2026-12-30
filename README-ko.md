@@ -43,6 +43,8 @@ gpt-6-luna · short context, USD / 1M tokens · input 0.10 · cache read 0.01 ·
 
 ## 전체 실제 API 검증
 
+[최신 성공 CI](https://github.com/jyje/pilot-openai-prompt-caching/actions/runs/52427673281) · [공개 보고서](https://github.com/jyje/pilot-openai-prompt-caching/tree/verification/52427673281-1)
+
 [GitHub Actions](https://github.com/jyje/pilot-openai-prompt-caching/actions/workflows/live-verification.yml)에서 4개 사례를 실제 OpenAI API로 실행합니다. 실행 요약의 영구 보고서에서 전체 입력, 실제 응답, reasoning 요약 제공 여부, 판정 기준을 확인할 수 있습니다.
 
 이전 실행은 [01번 오프라인 미리보기](https://github.com/jyje/pilot-openai-prompt-caching/actions/runs/52410137500)을 다뤘습니다. 전체 워크플로에서는 모든 사례를 같은 기록 형식으로 다시 실행합니다. [검증 방법](https://github.com/jyje/pilot-openai-llm/tree/main/verification)

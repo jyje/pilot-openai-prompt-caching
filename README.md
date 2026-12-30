@@ -40,6 +40,8 @@ gpt-6-luna · short context, USD / 1M tokens · input 0.10 · cache read 0.01 ·
 
 ## Full live verification
 
+[Latest successful CI](https://github.com/jyje/pilot-openai-prompt-caching/actions/runs/52427673281) · [Public report](https://github.com/jyje/pilot-openai-prompt-caching/tree/verification/52427673281-1)
+
 [GitHub Actions](https://github.com/jyje/pilot-openai-prompt-caching/actions/workflows/live-verification.yml) runs all 4 cases against the live OpenAI API. Each run summary links to a permanent public report with the complete input, observed response, reasoning-summary availability, and acceptance criteria.
 
 The earlier run covered [case 01 preview](https://github.com/jyje/pilot-openai-prompt-caching/actions/runs/52410137500). The full workflow repeats every case with the same evidence format. [Verification method](https://github.com/jyje/pilot-openai-llm/tree/main/verification)
