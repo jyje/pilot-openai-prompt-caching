@@ -1,0 +1,19 @@
+name: Sync verification links
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: [Full live verification]
+    branches: [main]
+    types: [completed]
+
+jobs:
+  sync:
+    if: ${{ github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success') }}
+    permissions:
+      actions: read
+      contents: write
+    uses: jyje/pilot-openai-llm/.github/workflows/sync-verification-docs.yml@a2ef552de2fb8ec1c81f17a4064ed96e3f2af1f8
+    with:
+      suite: prompt-caching
+      harness_ref: a2ef552de2fb8ec1c81f17a4064ed96e3f2af1f8

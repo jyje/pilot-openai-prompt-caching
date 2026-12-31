@@ -2,9 +2,18 @@
 
 # 🚀 OpenAI Prompt Caching
 
-![Python](https://img.shields.io/badge/Python-3.12-blue) ![uv](https://img.shields.io/badge/uv-project-purple)
+Measure cache reads and writes for shared prefixes, prompt ordering, and catalog updates.
 
-[English](README.md) · [한국어](README-ko.md)
+[![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB)](https://www.python.org/)
+[![OpenAI model](https://img.shields.io/badge/OpenAI-gpt--6--luna-10A37F)](https://developers.openai.com/api/docs/models/gpt-6-luna)
+[![Jupyter](https://img.shields.io/badge/Notebooks-Jupyter-F37626)](https://jupyter.org/)
+[![uv](https://img.shields.io/badge/Dependencies-uv-6B4FBB)](https://docs.astral.sh/uv/)
+
+[English](README.md) · [한국어](README-ko.md) · [Notebooks](#sample-notebooks) · [Full verification](#full-live-verification) · [Public index](https://github.com/jyje/pilot-openai-llm/blob/main/verification/README.md#published-verification-index)
+
+<!-- verification:latest:start -->
+**4/4** scenarios passed · [Latest successful CI](https://github.com/jyje/pilot-openai-prompt-caching/actions/runs/52427673281) · [Public report](https://github.com/jyje/pilot-openai-prompt-caching/tree/verification/52427673281-1)
+<!-- verification:latest:end -->
 
 </div>
 
@@ -39,8 +48,6 @@ gpt-6-luna · short context, USD / 1M tokens · input 0.10 · cache read 0.01 ·
 [Pricing](https://developers.openai.com/api/docs/pricing) · 2026-12-29 · Estimated from reported usage. Actual charges may differ.
 
 ## Full live verification
-
-[Latest successful CI](https://github.com/jyje/pilot-openai-prompt-caching/actions/runs/52427673281) · [Public report](https://github.com/jyje/pilot-openai-prompt-caching/tree/verification/52427673281-1)
 
 [GitHub Actions](https://github.com/jyje/pilot-openai-prompt-caching/actions/workflows/live-verification.yml) runs all 4 cases against the live OpenAI API. Each run summary links to a permanent public report with the complete input, observed response, reasoning-summary availability, and acceptance criteria.
 
