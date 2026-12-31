@@ -12,7 +12,7 @@ Measure cache reads and writes for shared prefixes, prompt ordering, and catalog
 [English](README.md) · [한국어](README-ko.md) · [Notebooks](#sample-notebooks) · [Full verification](#full-live-verification) · [Public index](https://github.com/jyje/pilot-openai-llm/blob/main/verification/README.md#published-verification-index)
 
 <!-- verification:latest:start -->
-**4/4** scenarios passed · [Latest successful CI](https://github.com/jyje/pilot-openai-prompt-caching/actions/runs/52427673281) · [Public report](https://github.com/jyje/pilot-openai-prompt-caching/tree/verification/52427673281-1)
+**4/4** scenarios passed · [Latest successful CI](https://github.com/jyje/pilot-openai-prompt-caching/actions/runs/52427673281/attempts/1) · [Public report](https://github.com/jyje/pilot-openai-prompt-caching/tree/verification/52427673281-1)
 <!-- verification:latest:end -->
 
 </div>
